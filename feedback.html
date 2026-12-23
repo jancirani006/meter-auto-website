@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>METER AUTO - Customer Feedback</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 25px 15px;
+  font-family: Arial, sans-serif;
+  background: #fff8f5;
+  color: #444;
+}
+
+.container {
+  max-width: 550px;
+  margin: 25px auto;
+  padding: 30px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 5px 25px #eadbd5;
+}
+
+h1 {
+  text-align: center;
+  color: #299b78;
+}
+
+h2 {
+  text-align: center;
+  color: #d17b91;
+}
+
+p {
+  text-align: center;
+  line-height: 1.7;
+}
+
+label {
+  display: block;
+  margin-top: 18px;
+  font-weight: bold;
+}
+
+input[type="text"],
+input[type="tel"],
+textarea {
+  width: 100%;
+  padding: 13px;
+  margin-top: 8px;
+  border: 1px solid #e8cdd4;
+  border-radius: 10px;
+  font-size: 15px;
+}
+
+.rating {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.rating button {
+  width: auto;
+  margin: 0;
+  padding: 0 3px;
+  background: transparent;
+  color: #ccc;
+  font-size: 38px;
+  border: none;
+  cursor: pointer;
+}
+
+.rating button.active {
+  color: #f5b82e;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 15px;
+  margin-top: 25px;
+  border: none;
+  border-radius: 12px;
+  background: #299b78;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.home {
+  display: block;
+  text-align: center;
+  margin-top: 22px;
+  color: #299b78;
+  text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🛺 METER AUTO</h1>
+<h2>💐 Customer Feedback 💐</h2>
+
+<p>
+உங்கள் பயண அனுபவம் எப்படி இருந்தது?<br>
+உங்கள் கருத்துகளை எங்களுடன் பகிர்ந்து கொள்ளுங்கள்!
+</p>
+
+<form name="customer-feedback"
+method="POST"
+data-netlify="true"
+action="thank-you.html">
+
+<input type="hidden" name="form-name"
+value="customer-feedback">
+
+<label>Customer Name / உங்கள் பெயர்</label>
+<input type="text" name="customer_name"
+placeholder="உங்கள் பெயர்" required>
+
+<label>Mobile Number / மொபைல் எண்</label>
+<input type="tel" name="mobile"
+placeholder="உங்கள் மொபைல் எண்">
+
+<label>Your Rating / உங்கள் மதிப்பீடு</label>
+
+<div class="rating" id="rating">
+<button type="button" data-value="1">★</button>
+<button type="button" data-value="2">★</button>
+<button type="button" data-value="3">★</button>
+<button type="button" data-value="4">★</button>
+<button type="button" data-value="5">★</button>
+</div>
+
+<input type="hidden" name="rating"
+id="ratingValue" required>
+
+<label>Your Feedback / உங்கள் கருத்து</label>
+<textarea name="feedback" rows="5"
+placeholder="உங்கள் அனுபவத்தை எழுதுங்கள்..."
+required></textarea>
+
+<button type="submit" class="submit-btn">
+Submit Feedback 💚
+</button>
+
+</form>
+
+<a class="home" href="index.html">
+← Back to Home
+</a>
+
+</div>
+
+<script>
+const stars = document.querySelectorAll("#rating button");
+const ratingValue = document.getElementById("ratingValue");
+
+stars.forEach(star => {
+  star.addEventListener("click", function() {
+    const value = Number(this.dataset.value);
+
+    ratingValue.value = value;
+
+    stars.forEach(item => {
+      item.classList.toggle(
+        "active",
+        Number(item.dataset.value) <= value
+      );
+    });
+  });
+});
+</script>
+
+</body>
+</html>
