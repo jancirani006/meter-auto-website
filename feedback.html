@@ -4,103 +4,89 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>METER AUTO - Customer Feedback</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
-
 body {
-  margin: 0;
-  padding: 25px 15px;
-  font-family: Arial, sans-serif;
-  background: #fff8f5;
-  color: #444;
+    font-family: Arial, sans-serif;
+    background: #fff8f0;
+    margin: 0;
+    padding: 20px;
+    color: #333;
 }
 
 .container {
-  max-width: 550px;
-  margin: 25px auto;
-  padding: 30px;
-  background: white;
-  border-radius: 20px;
-  box-shadow: 0 5px 25px #eadbd5;
+    max-width: 450px;
+    margin: 30px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.1);
 }
 
 h1 {
-  text-align: center;
-  color: #299b78;
-}
-
-h2 {
-  text-align: center;
-  color: #d17b91;
+    text-align: center;
+    color: #d97706;
 }
 
 p {
-  text-align: center;
-  line-height: 1.7;
+    text-align: center;
 }
 
 label {
-  display: block;
-  margin-top: 18px;
-  font-weight: bold;
+    display: block;
+    margin-top: 18px;
+    font-weight: bold;
 }
 
-input[type="text"],
-input[type="tel"],
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
 textarea {
-  width: 100%;
-  padding: 13px;
-  margin-top: 8px;
-  border: 1px solid #e8cdd4;
-  border-radius: 10px;
-  font-size: 15px;
+    height: 110px;
+    resize: vertical;
 }
 
-.rating {
-  display: flex;
-  gap: 8px;
-  margin-top: 12px;
+.stars {
+    text-align: center;
+    font-size: 35px;
+    margin-top: 10px;
 }
 
-.rating button {
-  width: auto;
-  margin: 0;
-  padding: 0 3px;
-  background: transparent;
-  color: #ccc;
-  font-size: 38px;
-  border: none;
-  cursor: pointer;
+.stars button {
+    background: none;
+    border: none;
+    color: #ccc;
+    font-size: 35px;
+    cursor: pointer;
+    padding: 3px;
 }
 
-.rating button.active {
-  color: #f5b82e;
+.stars button.active {
+    color: #ffb400;
 }
 
 .submit-btn {
-  width: 100%;
-  padding: 15px;
-  margin-top: 25px;
-  border: none;
-  border-radius: 12px;
-  background: #299b78;
-  color: white;
-  font-size: 17px;
-  font-weight: bold;
-  cursor: pointer;
+    width: 100%;
+    margin-top: 25px;
+    padding: 14px;
+    background: #e99a36;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    cursor: pointer;
 }
 
-.home {
-  display: block;
-  text-align: center;
-  margin-top: 22px;
-  color: #299b78;
-  text-decoration: none;
+.submit-btn:hover {
+    background: #cf7d19;
 }
 </style>
 </head>
@@ -109,76 +95,77 @@ textarea {
 
 <div class="container">
 
-<h1>🛺 METER AUTO</h1>
-<h2>💐 Customer Feedback 💐</h2>
+<h1>Customer Feedback</h1>
 
-<p>
-உங்கள் பயண அனுபவம் எப்படி இருந்தது?<br>
-உங்கள் கருத்துகளை எங்களுடன் பகிர்ந்து கொள்ளுங்கள்!
-</p>
+<p>We value your feedback! 💛</p>
+<p>Please share your experience with METER AUTO.</p>
 
 <form name="customer-feedback"
 method="POST"
-action=<input type="hidden" name="_next" value="https://jancirani006.github.io/meter-auto-website/thank-you.html"></form>
+action="https://formsubmit.co/fdd3750e3ddb00914d0e65a3c7afb048">
 
-<input type="hidden" name="form-name"
-value="customer-feedback">
+<input type="hidden" name="_next"
+value="https://jancirani006.github.io/meter-auto-website/thank-you.html">
 
-<label>Customer Name / உங்கள் பெயர்</label>
-<input type="text" name="customer_name"
-placeholder="உங்கள் பெயர்" required>
+<input type="hidden" name="_subject"
+value="New METER AUTO Customer Feedback">
 
-<label>Mobile Number / மொபைல் எண்</label>
-<input type="tel" name="mobile"
-placeholder="உங்கள் மொபைல் எண்">
+<input type="hidden" name="Star Rating" id="rating" value="">
 
-<label>Your Rating / உங்கள் மதிப்பீடு</label>
+<label>Your Name</label>
+<input type="text" name="Customer Name"
+placeholder="Enter your name" required>
 
-<div class="rating" id="rating">
-<button type="button" data-value="1">★</button>
-<button type="button" data-value="2">★</button>
-<button type="button" data-value="3">★</button>
-<button type="button" data-value="4">★</button>
-<button type="button" data-value="5">★</button>
+<label>Mobile Number</label>
+<input type="tel" name="Mobile Number"
+placeholder="Enter your mobile number"
+pattern="[0-9]{10}" required>
+
+<label>Rate Our Service</label>
+
+<div class="stars">
+<button type="button" data-rating="1">★</button>
+<button type="button" data-rating="2">★</button>
+<button type="button" data-rating="3">★</button>
+<button type="button" data-rating="4">★</button>
+<button type="button" data-rating="5">★</button>
 </div>
 
-<input type="hidden" name="rating"
-id="ratingValue" required>
-
-<label>Your Feedback / உங்கள் கருத்து</label>
-<textarea name="feedback" rows="5"
-placeholder="உங்கள் அனுபவத்தை எழுதுங்கள்..."
+<label>Your Feedback</label>
+<textarea name="Customer Feedback"
+placeholder="Write your feedback here..."
 required></textarea>
 
 <button type="submit" class="submit-btn">
-Submit Feedback 💚
+Submit Feedback
 </button>
 
 </form>
-
-<a class="home" href="index.html">
-← Back to Home
-</a>
-
 </div>
 
 <script>
-const stars = document.querySelectorAll("#rating button");
-const ratingValue = document.getElementById("ratingValue");
+const stars = document.querySelectorAll(".stars button");
+const ratingInput = document.getElementById("rating");
 
-stars.forEach(star => {
-  star.addEventListener("click", function() {
-    const value = Number(this.dataset.value);
+stars.forEach((star) => {
+    star.addEventListener("click", () => {
+        const rating = Number(star.dataset.rating);
+        ratingInput.value = rating;
 
-    ratingValue.value = value;
-
-    stars.forEach(item => {
-      item.classList.toggle(
-        "active",
-        Number(item.dataset.value) <= value
-      );
+        stars.forEach((item) => {
+            item.classList.toggle(
+                "active",
+                Number(item.dataset.rating) <= rating
+            );
+        });
     });
-  });
+});
+
+document.querySelector("form").addEventListener("submit", function(event) {
+    if (!ratingInput.value) {
+        event.preventDefault();
+        alert("Please select your star rating!");
+    }
 });
 </script>
 
